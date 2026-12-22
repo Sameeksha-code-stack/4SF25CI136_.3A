@@ -1,69 +1,142 @@
-# Instacart Market Basket Analysis Using PySpark
+# Instacart Market Basket Analysis using PySpark
 
 ## 1. Project Overview
 
-This project focuses on analysing grocery purchase behaviour using Apache Spark (PySpark). The Instacart Market Basket Analysis dataset contains information about customer orders, products, aisles, departments, and historical purchasing patterns.
+This project focuses on analyzing the Instacart Market Basket Analysis dataset using Apache Spark (PySpark) in Databricks.
 
-The main objective is to process a large real-world dataset using PySpark, perform data cleaning and meaningful transformations, analyse grocery purchasing patterns, and store the processed data in Parquet format.
+The objective is to process a large-scale grocery shopping dataset, perform data cleaning and preprocessing, apply meaningful transformations, and analyze customer purchasing patterns.
+
+The project demonstrates how PySpark can efficiently handle large datasets and how processed data can be stored in Parquet format.
 
 ## 2. Problem Statement
 
-Online grocery platforms generate large amounts of customer purchase data every day. Analysing this data helps understand customer preferences, frequently purchased products, reorder behaviour, and shopping patterns.
+The Instacart dataset contains millions of grocery orders and product purchase records.
 
-This project uses PySpark to process the Instacart dataset and demonstrates large-scale data processing, schema validation, data cleaning, null handling, duplicate removal, data transformation, aggregation, and Parquet storage.
+The goal of this project is to:
+- Load and process large CSV datasets using PySpark.
+- Understand the structure and schema of the datasets.
+- Identify missing values, duplicate records, and invalid data.
+- Clean and transform the data.
+- Analyze product purchasing patterns.
+- Store the final processed dataset in Parquet format.
 
 ## 3. Dataset Description
 
-- **Dataset Name:** Instacart Market Basket Analysis
-- **Domain:** E-commerce / Retail / Grocery
-- **Dataset Format:** CSV
-- **Number of CSV Files:** 6
-- **Total Dataset Size:** Approximately 680.32 MB (0.66 GB)
+**Dataset Name:** Instacart Market Basket Analysis
 
-### Dataset Source
-
-The dataset was obtained from Kaggle:
+**Dataset Source:** Kaggle
 
 https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis
 
-### Google Drive Dataset Link
+**Original Dataset Size:** Approximately 680 MB
 
-Since the original dataset is large, it is stored in Google Drive instead of GitHub.
+### Dataset Files
 
-[Click here to access the Instacart Dataset](https://drive.google.com/file/d/1nH9sQLYC4ajANKjcOLR3D3dM2RZFRbJh/view?usp=sharing)
-
-### Files Used
-
-| File Name | Description |
-|---|---|
-| aisles.csv | Contains aisle IDs and aisle names |
-| departments.csv | Contains department IDs and department names |
-| orders.csv | Contains customer order information |
-| products.csv | Contains product details |
-| order_products__prior.csv | Contains products purchased in previous orders |
-| order_products__train.csv | Contains products purchased in training orders |
-
-### Original Dataset Sizes
-
-| File | Size |
+| File Name | Number of Records |
 |---|---:|
-| aisles.csv | Less than 0.01 MB |
-| departments.csv | Less than 0.01 MB |
-| orders.csv | 103.92 MB |
-| order_products__prior.csv | 550.80 MB |
-| order_products__train.csv | 23.54 MB |
-| products.csv | 2.07 MB |
-| **Total** | **680.32 MB** |
+| orders.csv | 3,421,083 |
+| products.csv | 49,688 |
+| aisles.csv | 134 |
+| departments.csv | 21 |
+| order_products__prior.csv | 32,434,489 |
+| order_products__train.csv | 1,384,617 |
+
+**Total purchase records (prior + train):** 33,819,106
 
 ## 4. Technologies Used
 
 - Python
 - Apache Spark
 - PySpark
-- Jupyter Notebook
-- Visual Studio Code
-- Git and GitHub
+- Databricks Community/Free Edition
 - CSV
 - Parquet
+- GitHub
 
-## 5. Project Implementation
+## 5. Data Storage
+
+All six CSV files were uploaded to a Databricks Volume.
+
+**Storage Location:**
+
+`/Volumes/workspace/default/instacart_data/`
+
+The processed output was saved in:
+
+`/Volumes/workspace/default/instacart_data/processed_instacart/`
+
+## 6. Data Processing and Cleaning
+
+The following operations were performed:
+
+1. Loaded all six CSV files using PySpark.
+2. Defined and inspected dataset schemas.
+3. Used PERMISSIVE mode to handle malformed records.
+4. Checked for corrupted records.
+5. Identified missing values.
+6. Checked duplicate records.
+7. Removed duplicates using appropriate key columns.
+8. Validated important columns and values.
+9. Handled missing values where appropriate.
+
+The missing values in `days_since_prior_order` were retained because they represent customers' first recorded orders.
+
+## 7. Data Transformations
+
+The following transformations were performed using PySpark:
+
+1. Combined prior and train purchase datasets using `unionByName()`.
+2. Joined purchase records with the orders dataset.
+3. Joined purchase records with the products dataset.
+4. Joined aisle information.
+5. Joined department information.
+6. Renamed columns for better understanding.
+7. Added a project identification column.
+8. Categorized orders into morning, afternoon, and evening shopping periods.
+9. Classified purchases as reordered or not reordered.
+10. Converted numerical day-of-week values into readable day names.
+
+## 8. Data Analysis
+
+The processed dataset was used to explore:
+
+- Popularly purchased products.
+- Department-wise purchasing patterns.
+- Product reorder percentages.
+- Shopping activity across different time periods.
+- Customer shopping patterns based on days of the week.
+
+## 9. Parquet Storage
+
+After completing the transformations, the final processed dataset was saved in Parquet format.
+
+Parquet was selected because it:
+- Uses columnar storage.
+- Supports efficient data compression.
+- Provides faster analytical queries.
+- Preserves the dataset schema.
+
+The saved Parquet data was read back into PySpark to verify successful storage and retrieval.
+
+## 10. Project Outcome
+
+This project demonstrates the use of PySpark for large-scale data processing and analysis.
+
+The original Instacart dataset was loaded, examined, cleaned, transformed, and stored in Parquet format.
+
+The analysis provides insights into grocery purchasing patterns, popular products, reorder behaviour, and shopping trends.
+
+## 11. Repository Contents
+README.md – Project documentation.
+
+.ipynb – Complete Databricks/PySpark notebook.
+
+parquet_output.png – Screenshot showing the processed Parquet files in Databricks.
+
+## 12. Conclusion
+
+The project provided practical experience in handling large datasets using Apache Spark and PySpark.
+
+It demonstrated data loading, schema validation, data cleaning, joins, transformations, analytical operations, and Parquet storage.
+
+The project highlights the importance of distributed data processing when working with large-scale datasets.
