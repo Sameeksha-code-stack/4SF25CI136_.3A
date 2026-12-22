@@ -48,7 +48,7 @@ https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis
 - Python
 - Apache Spark
 - PySpark
-- Databricks Community/Free Edition
+- Databricks Free Edition
 - CSV
 - Parquet
 - GitHub
@@ -75,7 +75,7 @@ The following operations were performed:
 4. Checked for corrupted records.
 5. Identified missing values.
 6. Checked duplicate records.
-7. Removed duplicates using appropriate key columns.
+7. Checked for duplicate records and applied deduplication using appropriate key columns. No duplicate records were removed.
 8. Validated important columns and values.
 9. Handled missing values where appropriate.
 
@@ -127,11 +127,10 @@ The original Instacart dataset was loaded, examined, cleaned, transformed, and s
 The analysis provides insights into grocery purchasing patterns, popular products, reorder behaviour, and shopping trends.
 
 ## 11. Repository Contents
-README.md – Project documentation.
 
-.ipynb – Complete Databricks/PySpark notebook.
-
-parquet_output.png – Screenshot showing the processed Parquet files in Databricks.
+- `README.md` – Project documentation.
+- `N_Instacart_Market_Basket_Analysis.ipynb` – Complete PySpark notebook.
+- `parquet_output.png` – Screenshot showing the processed Parquet files in Databricks.
 
 ## 12. Conclusion
 
