@@ -1,0 +1,9 @@
+# Original dataset
+dataset/
+
+# Generated output
+output/
+
+# Python files
+__pycache__/
+.ipynb_checkpoints/
