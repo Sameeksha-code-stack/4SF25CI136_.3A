@@ -25,7 +25,6 @@ The goal of this project is to:
 **Dataset Name:** Instacart Market Basket Analysis
 
 **Dataset Source:** Kaggle
-
 https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis
 
 **Original Dataset Size:** Approximately 680 MB
@@ -74,8 +73,8 @@ The following operations were performed:
 3. Used PERMISSIVE mode to handle malformed records.
 4. Checked for corrupted records.
 5. Identified missing values.
-6. Checked duplicate records.
-7. Checked for duplicate records and applied deduplication using appropriate key columns. No duplicate records were removed.
+6. Checked duplicate records. 
+7. No duplicate records were removed.
 8. Validated important columns and values.
 9. Handled missing values where appropriate.
 
@@ -129,7 +128,7 @@ The analysis provides insights into grocery purchasing patterns, popular product
 ## 11. Repository Contents
 
 - `README.md` – Project documentation.
-- `N_Instacart_Market_Basket_Analysis.ipynb` – Complete PySpark notebook.
+- `Instacart_Project.ipynb` – Complete PySpark notebook.
 - `parquet_output.png` – Screenshot showing the processed Parquet files in Databricks.
 
 ## 12. Conclusion
